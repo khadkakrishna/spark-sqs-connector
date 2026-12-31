@@ -1,0 +1,43 @@
+# Ignore build artifacts
+target/
+project/target/
+project/project/
+
+# Ignore IDE files
+.idea/
+.vscode/
+*.iml
+.metals/
+.bloop/
+.bsp/
+
+# Ignore compiled files
+*.class
+*.jar
+*.war
+*.ear
+
+# Ignore log files
+*.log
+logs/
+
+# Ignore temp files
+*.tmp
+*.swp
+*~
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore dependency cache
+.ivy2/
+.sbt/
+
+# Ignore assembly output
+assembly/
+
+# Maven
+dependency-reduced-pom.xml
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
