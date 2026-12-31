@@ -16,7 +16,7 @@ A Spark connector for reading messages from AWS SQS (Simple Queue Service) queue
 
 - Scala 2.12.x
 - Apache Spark 3.5.x
-- Java 8 or higher
+- JDK 11 or 17 (JDK 18+ is not supported by Scala 2.12.17)
 - Maven 3.8+
 - AWS Account with SQS access
 
@@ -28,6 +28,10 @@ A Spark connector for reading messages from AWS SQS (Simple Queue Service) queue
 # Clone the repository
 cd spark-sqs-connector
 
+# Point Maven at JDK 11 (required on macOS/Homebrew, where mvn bundles a newer JDK)
+export JAVA_HOME=$(/usr/libexec/java_home -v 11)
+mvn -v   # "Java version" must report 11.x or 17.x
+
 # Build the project
 mvn clean compile
 
@@ -36,6 +40,8 @@ mvn clean package
 ```
 
 The assembled JAR will be available at `target/spark-sqs-connector_2.12-0.1.0-assembly.jar` (the plain JAR without dependencies is `target/spark-sqs-connector_2.12-0.1.0.jar`). Tests run as part of `mvn package`; use `-DskipTests` to skip them.
+
+**Troubleshooting:** if the build stops with `Maven is running on JDK 25.0.1. Use JDK 11 or 17`, Maven picked up the wrong JDK. Run the `export JAVA_HOME=...` line above in the same terminal (or add it to `~/.mavenrc` to make it permanent) and retry.
 
 ## Usage
 
