@@ -84,6 +84,39 @@ val query = streamDF.writeStream
 query.awaitTermination()
 ```
 
+### Using from Python (PySpark)
+
+The connector is a regular Spark data source registered as `sqs`, so PySpark only needs the assembly JAR on the classpath. No Python wrapper is required.
+
+```python
+from pyspark.sql import SparkSession
+
+spark = (SparkSession.builder
+    .appName("sqs-reader")
+    .config("spark.jars", "/path/to/spark-sqs-connector_2.12-0.1.0-assembly.jar")
+    .getOrCreate())
+
+df = (spark.read.format("sqs")
+    .option("queueUrl", "https://sqs.us-east-1.amazonaws.com/123456789012/my-queue")
+    .option("region", "us-east-1")
+    .option("maxMessages", 100)
+    .load())
+
+df.show()
+```
+
+Or pass the JAR on the command line:
+
+```bash
+spark-submit --jars target/spark-sqs-connector_2.12-0.1.0-assembly.jar my_job.py
+# or interactively
+pyspark --jars target/spark-sqs-connector_2.12-0.1.0-assembly.jar
+```
+
+Streaming works the same way with `spark.readStream.format("sqs")`. Use PySpark 3.5.x (Scala 2.12 build); PySpark builds on Scala 2.13 cannot load this JAR. On Databricks, install the JAR as a cluster library (or from a Unity Catalog volume) and use the same `format("sqs")` code.
+
+> Note: if credentials or the queue URL are wrong, the reader logs `Warning: Failed to receive messages: ...` on the executors and returns no rows instead of raising an error. Check the executor logs if a read comes back empty.
+
 ### Configuration Options
 
 | Option | Required | Default | Description |
